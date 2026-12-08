@@ -10,6 +10,9 @@ median ~470K views). Top videos were compared with the weakest ones on views, th
 transcripts, then the formula was applied end to end on a real edit (a reaction to a psychologist's
 "love people like cats" short). Views stood in for CTR; real CTR and retention were not available.
 
+The full source data (the channel, all 22 videos with views, and the top-vs-bottom analysis) is in
+[references/abanpreach-research.md](references/abanpreach-research.md).
+
 Use `edit-video` and its stage skills for the cut itself. This skill decides **what** the video,
 thumbnail and title should be.
 
