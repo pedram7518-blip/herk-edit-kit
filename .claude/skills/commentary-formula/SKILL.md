@@ -40,6 +40,23 @@ Target runtime: 6–20 min. Cut stutters, fillers and doubled words. **Keep** in
 callbacks (e.g. "I also like cats, but I do not understand them" answering the original's "I like
 cats because I understand them"); the cut-mistakes detector flags those as retakes.
 
+### Editing a creator's own split-screen reaction (clip left, creator right)
+
+- **Map the layout first** (clip on screen vs creator only), at 10 fps, not per second: a dark left
+  edge marks the split shots. Per-second maps put frames in the wrong layout at the switches.
+- **Never trim the clip footage for silence**: the clip's own audio is content. Trim pauses only in
+  creator-only stretches (over 1 s down to about 0.35 s).
+- **Repeated reactions are not retakes.** "Hold on now" said on five different clips gets flagged as a
+  retake; cutting it deletes clips. Counting along ("seven, eight, eight each side") is part of the bit.
+- **Check facts before you put numbers on screen.** Ask, don't assume: "150 each side" turned out to be
+  two dumbbells (300 lb), not a barbell (+45 bar).
+- **Let the speaker finish the last thought.** End on the punchline *and* its tail ("…He's doing this
+  at 5 p.m."), not mid-breath.
+- **Re-encode a concatenated cut with a keyframe every second** (`-g 30 -keyint_min 30`). Stream-copied
+  segments can leave 8 s keyframe gaps, and HyperFrames warns of frozen frames.
+- **Check SFX levels against the source audio with alignment** (lag search). Unaligned diffs read as
+  "SFX louder than the voice" when they are not.
+
 ## 3 · Graphics layer
 
 Goal: something new roughly every 15–30 s, tied to a spoken word, never decoration.
@@ -55,6 +72,12 @@ Goal: something new roughly every 15–30 s, tied to a spoken word, never decora
 | Stamp | Contradiction | e.g. "REJECTED" over a "premium" spec card on the punchline |
 | Motif gag | Literal callbacks to the topic | Paw prints, claw slashes, a silhouette walking off, "?" pops |
 | Thesis takeover | Once per video | Full frame, strike-through then replacement word |
+| Counter / maths card | The creator counts or quotes a number | Plates add one per spoken count, then the total slams in |
+| Risk meter | "That's not good", injury, danger | Needle swings into red, label pops (e.g. "INJURYMAXXING") |
+| Achievement toast | Absurd feat, grudging respect | Gaming-style "Achievement unlocked" / "Respect +1"; a running count is a gag |
+| Soul / ghost gag | "Oh my God", "his soul left his body" | Ghost squeezes out of the subject and floats up; "SOULS LOST: n" counter |
+| Dementor drain | A pop-culture "suck the life out" line | Hooded figures swoop in, footage desaturates under a cold vignette, soul pulled from the chest |
+| Falling / flying props | The creator names an object ("all the 45s", "flying off") | 45 lb plates rain down and bounce, or burst off sideways; make them big enough to read on a phone |
 
 - Use hand-built flat SVG motifs only, no stock icons, and keep one accent colour per card.
 - **Sound:** whoosh on entrances, pop on stickers, tick on ✓, buzz on ✕, thud on slams. Synthesize
@@ -110,7 +133,43 @@ repeat each other. Keep it under about 60 characters.
 - Never invent drama the video doesn't contain ("…Gets Destroyed", "…Has Women Furious").
 - A/B test two patterns with YouTube Test & Compare: usually quote-comeback vs. who-did-what.
 
-## 6 · Checklist
+## 6 · Shorts from the same video
+
+Cut 3–5 Shorts from every long video, 30–55 s each, 1080×1920.
+
+**Layout:**
+- **Split screen when there's a clip:** creator on top (1080×960), the clip on the bottom (1080×960).
+- **Creator full-screen when there's no clip.** Never fill the bottom with a looping filler clip: near
+  the clip's end the source cuts back to the creator and the face shows twice.
+- **Force a split when the creator talks *about* something in the clip** ("all the 45s are taken"):
+  keep the creator on top and put the clip that shows it below. If the source is itself split-screen
+  at that moment, take the creator from the right-hand panel, not the full-frame crop.
+- The thin divider line only exists while the screen is split.
+
+**Structure:**
+- **Build up to the punchline, end on it.** Open on the clip, let the reactions escalate, land the line
+  that sums it up ("…it's just the first video and it just pissed me off" / "you just got to cancel"),
+  hold a big slam of it, and stop when the creator finishes the thought.
+- A hook banner is optional. If it doesn't add something the captions don't already say, drop it and
+  let the captions run from the first word.
+- If it fits, end on a half-sentence that leads back into the first line, so the Short loops.
+
+**Overlays:**
+- **Word-by-word captions:** 2–3 words at a time, the current word in yellow, heavy black stroke. On the
+  seam when split, lower third when the creator is full-screen. Censor swearing in captions only
+  (F**KING, SH*T); keep the audio as is. **Sort caption words by their time in the Short**: Shorts
+  reorder moments, and source order makes captions overlap.
+- Reuse the long video's gags (ghost, counters, meters, slams), placed for the vertical frame.
+- A thin progress bar along the bottom.
+- Titles: short, under ~50 chars, built on the running joke ("Guide To Injurymaxxing", "If He's
+  Injurymaxxing At Your Gym… Cancel"). Hashtags go in the description. Post one a day.
+
+Reference implementation (from the gym-reaction project): `scripts/shorts/build_shorts.py` builds the
+vertical base videos (layouts C = split, U = full-screen creator, F/FC = forced split), and
+`scripts/shorts/gen_short.py` + `short.css` generate the HyperFrames overlay per Short. Copy them into
+the project's `shorts/` folder and edit `ROOT`, the `SHORTS` table and the per-Short beat blocks.
+
+## 7 · Checklist
 
 - [ ] Cold open is the strongest line, in the first 6 s
 - [ ] Every clip is followed by a reaction; nothing is shown without a take
@@ -120,6 +179,11 @@ repeat each other. Keep it under about 60 characters.
 - [ ] Ends cold on a strong line
 - [ ] Thumbnail: face strip toward the subject, subject making eye contact, no text
 - [ ] Title follows one pattern, under 60 chars, claims only what's in the video
+- [ ] Numbers on screen were confirmed with the creator (what was lifted, how it was counted)
+- [ ] The concatenated cut was re-encoded with 1 s keyframes, and a freeze check passed
+- [ ] Shorts: split only with a clip, creator full-screen otherwise, no double face
+- [ ] Shorts: build up to the punchline, end on it, and let the creator finish the sentence
+- [ ] Shorts: captions sorted by Short time, censored on screen, placed below the face when full-screen
 
 ## Thumbnail script
 

@@ -1,0 +1,52 @@
+
+@font-face { font-family: "InterDisplay"; src: url("assets/fonts/InterDisplay-ExtraBold.otf"); font-weight: 800; }
+@font-face { font-family: "InterDisplay"; src: url("assets/fonts/InterDisplay-Black.otf"); font-weight: 900; }
+@font-face { font-family: "InterText"; src: url("assets/fonts/Inter-SemiBold.otf"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #f6f2ec; font-family: "InterText", sans-serif; }
+#cam { position: absolute; inset: 0; }
+#cam video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.seam { position: absolute; left: 0; right: 0; top: 956px; height: 8px; background: #0c0a09; z-index: 2; }
+.cap {
+  position: absolute; left: 30px; right: 30px; top: 900px; z-index: 30; text-align: center;
+  font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 86px; line-height: 1.05; color: #fff;
+  -webkit-text-stroke: 14px #000; paint-order: stroke fill; letter-spacing: -0.01em;
+}
+.hook {
+  position: absolute; z-index: 32; text-align: center; padding: 22px 26px; border-radius: 22px;
+  background: #0c0a09; border: 4px solid #ffb938; box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+  font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 64px; line-height: 1.08; color: #fff;
+}
+.hook b { color: #ffb938; font-weight: 900; }
+.fx { position: absolute; z-index: 20; pointer-events: none; }
+.gw { position: absolute; filter: drop-shadow(0 0 18px rgba(255,255,255,0.55)); }
+.hud { position: absolute; padding: 10px 22px; border-radius: 999px; background: rgba(14,12,12,0.82); border: 2px solid rgba(246,242,236,0.5);
+  font-family: "InterDisplay", sans-serif; font-weight: 800; font-size: 36px; white-space: nowrap; }
+.hud b { color: #ffb938; }
+.card { position: absolute; z-index: 25; padding: 22px 28px; border-radius: 22px; background: rgba(14,12,12,0.82);
+  backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-weight: 600; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #ffb938; }
+.row { display: flex; gap: 18px; align-items: center; font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 56px; }
+.am { color: #ffb938; }
+.total { font-family: "InterDisplay", sans-serif; font-weight: 800; font-size: 46px; }
+.total b { color: #ffb938; font-weight: 900; }
+.big { font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 68px; }
+.x { color: #ff3b30; } .g { color: #5bd68a; }
+.row2 { display: flex; justify-content: space-between; gap: 40px; font-weight: 600; font-size: 40px; }
+.row2 b { font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 48px; }
+.stamp { align-self: center; padding: 6px 18px; border: 6px solid #ff3b30; border-radius: 12px; color: #ff3b30; transform: rotate(-6deg);
+  font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 42px; }
+.cnt { position: absolute; right: 26px; top: 14px; font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 64px; color: #ffb938; }
+.slam { position: absolute; z-index: 28; text-align: center; font-family: "InterDisplay", sans-serif; font-weight: 900; font-size: 140px; line-height: 0.95;
+  color: #fff; -webkit-text-stroke: 14px #000; paint-order: stroke fill; }
+.slam b { color: #ffb938; } .slam .green { color: #5bd68a; font-size: 96px; }
+.ach { position: absolute; z-index: 33; padding: 18px 26px; border-radius: 18px; text-align: center;
+  background: linear-gradient(135deg, rgba(30,24,14,0.94), rgba(14,12,12,0.94)); border: 3px solid #ffb938; }
+.ach-k { font-weight: 600; font-size: 26px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffb938; }
+.ach-t { font-family: "InterDisplay", sans-serif; font-weight: 800; font-size: 44px; }
+.qm { position: absolute; font-family: "InterDisplay", sans-serif; font-weight: 900; color: #ffb938; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+#prog { position: absolute; left: 0; bottom: 0; width: 1080px; height: 12px; background: #ffb938; transform-origin: left center; z-index: 40; }
+
+.plate { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.55)); }
+.plate svg { transform: scale(1.5); transform-origin: 50% 50%; }
